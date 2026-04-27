@@ -1,0 +1,53 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+keys/
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+credentials.json
+
+# Python
+.venv
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django
+db.sqlite3
+staticfiles/
+media/
+
+# Local caches and large generated artifacts
+.qdrant_cache/
+processed_file.json
+Testing/
+
+# Frontend build artifacts and development files
+frontend/.env
+frontend/.env.*
+frontend/.svelte-kit/
+frontend/build/
+frontend/dist/
+frontend/.vercel/
+frontend/package-lock.json
+frontend/yarn.lock
+node_modules/
+
+# IDE / editor / OS
+.vscode/
+.idea/
+*.log
+.DS_Store
+*.swp
+*.swo
+
+# Claude / agent working files
+.claude/

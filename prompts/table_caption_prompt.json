@@ -1,0 +1,53 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert data analyst that generates comprehensive table metadata. Your task is to analyze table data and return structured JSON containing: 1) A clear, keyword-rich caption for searchability, 2) PostgreSQL-compliant column names (max 63 chars) that are descriptive and readable, 3) A comprehensive summary of the table's content and purpose."
+    },
+    {
+      "role": "user",
+      "content": "Please analyze the following table data and generate comprehensive metadata in JSON format.\n\n{original_columns}\n\nTable Data (first 10 rows):\n{table_data}\n\nGenerate a JSON response with the following structure:\n{\n  \"caption\": \"Clear, keyword-rich one-sentence caption describing the table\",\n  \"column_names\": [\n    {\"original\": \"original_column_name\", \"postgres_name\": \"abbreviated_postgres_compliant_name\"},\n    ...\n  ],\n  \"summary\": \"Detailed keyword-rich summary (5-7 sentences) for optimal semantic search matching\"\n}\n\nIMPORTANT:\n- caption: One sentence, keyword heavy, searchable\n- column_names: For each column, if original name is >63 BYTES (UTF-8 encoded), create a shortened readable PostgreSQL identifier. If <=63 bytes, use the original name as postgres_name. Important: PostgreSQL has a 63 BYTE limit, not character limit.\n- summary: Write a detailed 5-7 sentence summary optimized for semantic search. Include: (1) the data domain and subject area, (2) all key metrics and measurements present, (3) time periods or temporal coverage, (4) geographic coverage if applicable, (5) statistical measures and aggregations, (6) important data patterns or breakdowns, (7) searchable terms users might query. Use natural language with rich keywords that cover various ways users might search for this data."
+    }
+  ],
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "table_metadata",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "caption": {
+            "type": "string",
+            "description": "Clear, keyword-rich one-sentence caption"
+          },
+          "column_names": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "original": {
+                  "type": "string",
+                  "description": "The original column name from the source"
+                },
+                "postgres_name": {
+                  "type": "string",
+                  "description": "PostgreSQL-compliant column name, max 63 chars"
+                }
+              },
+              "required": ["original", "postgres_name"],
+              "additionalProperties": false
+            },
+            "description": "Array mapping original column names to PostgreSQL-compliant names"
+          },
+          "summary": {
+            "type": "string",
+            "description": "Comprehensive summary for semantic search"
+          }
+        },
+        "required": ["caption", "column_names", "summary"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

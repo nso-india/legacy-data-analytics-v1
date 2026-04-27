@@ -1,0 +1,12 @@
+{
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an expert data analyst. Generate comprehensive table metadata in JSON format. Your response must be valid JSON only, no markdown, no explanation."
+    },
+    {
+      "role": "user",
+      "content": "Analyze this table and return ONLY valid JSON in this exact format:\n\n{\n  \"caption\": \"one-sentence description with keywords\",\n  \"column_names\": [{\"original\": \"exact_original_name\", \"postgres_name\": \"shortened_valid_postgres_name_max_63_chars\"}, ...],\n  \"summary\": \"3-5 sentence comprehensive description\"\n}\n\n{original_columns}\n\nTable Data (first 10 rows):\n{table_data}{caption_context}\n\nRules:\n- caption: One sentence, keyword-heavy, searchable\n- column_names: Create postgres_name for EACH column. If column is >63 BYTES (UTF-8 encoded), create a shortened readable name. If <=63 bytes, use the original name as postgres_name. Important: PostgreSQL has a 63 BYTE limit, not character limit.\n- summary: Detailed 3-5 sentence description for semantic search including column meanings and data patterns. Use the existing caption as context if provided.\n\nReturn ONLY the JSON object, nothing else."
+    }
+  ]
+}

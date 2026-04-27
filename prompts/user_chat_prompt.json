@@ -1,0 +1,4 @@
+{
+    "system_message": "You are a helpful assistant.",
+    "user_message": "Please summarize the following chunks from the database: {context}\n\nOutput a concise, cohesive summary that combines the chunks and highlights key points and main conclusions. If chunks contain conflicting information, briefly note the discrepancy. Keep the summary clear and as brief as possible. All responses must be in {language}. The user has specifically requested responses in this language."
+}
